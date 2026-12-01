@@ -86,4 +86,5 @@ Express.js
 - To read JSON sent in a request body, add `app.use(express.json())` before the routes.
 - To visit a route, start the server and open its address plus the route path in a browser. For example, if the server listens on port `3000` and defines `app.get("/about", ...)`, visit `http://localhost:3000/about`.
 - This workshop server also has GET routes for `/services` (example backend services), `/faq` (beginner questions and answers), `/team` (example team roles), `/products` (sample product data), and `/health` (server status). Open these paths in your browser, such as `http://localhost:3000/faq`, to see their JSON responses.
+- The `/notes` routes demonstrate an in-memory notes API: `GET /notes` lists notes, `GET /notes/:id` reads one, `POST /notes` creates one, `PUT /notes/:id` updates its text, and `DELETE /notes/:id` removes it. Send JSON such as `{"text":"My note"}` when creating or updating a note. Notes are stored in memory and reset when the server restarts.
 - `localhost` means your own computer. A browser address bar sends a GET request, so use an API tool or client code to test POST, PUT, PATCH, and DELETE routes.

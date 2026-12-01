@@ -1,6 +1,10 @@
 const express = require('express');
 const app = express();
 const port = process.env.PORT || 3000;
+let notes = [];
+let nextId = 1;
+
+app.use(express.json());
 
 app.get('/', (req, res) => {
   res.send('Welcome to the home page!');
@@ -58,6 +62,54 @@ app.get('/courses/:id', (req, res) => {
     beginnerTip: 'The :id part is a route parameter. Its value is available as req.params.id.',
     tryNext: 'Change the number in the URL, for example /courses/2, and notice how courseId changes.'
   });
+});
+
+app.get('/notes', (req, res) => {
+  res.json(notes);
+});
+
+app.get('/notes/:id', (req, res) => {
+  const note = notes.find((item) => item.id === Number(req.params.id));
+  if (!note) {
+    return res.status(404).json({ error: 'Note not found.' });
+  }
+  res.json(note);
+});
+
+app.post('/notes', (req, res) => {
+  const { text } = req.body || {};
+  if (typeof text !== 'string' || text.trim() === '') {
+    return res.status(400).json({ error: 'A non-empty text field is required.' });
+  }
+
+  const note = { id: nextId++, text: text.trim() };
+  notes.push(note);
+  res.status(201).json(note);
+});
+
+app.put('/notes/:id', (req, res) => {
+  const note = notes.find((item) => item.id === Number(req.params.id));
+  if (!note) {
+    return res.status(404).json({ error: 'Note not found.' });
+  }
+
+  const { text } = req.body || {};
+  if (typeof text !== 'string' || text.trim() === '') {
+    return res.status(400).json({ error: 'A non-empty text field is required.' });
+  }
+
+  note.text = text.trim();
+  res.json(note);
+});
+
+app.delete('/notes/:id', (req, res) => {
+  const noteIndex = notes.findIndex((item) => item.id === Number(req.params.id));
+  if (noteIndex === -1) {
+    return res.status(404).json({ error: 'Note not found.' });
+  }
+
+  notes.splice(noteIndex, 1);
+  res.status(204).end();
 });
 
 app.listen(port, () => {
