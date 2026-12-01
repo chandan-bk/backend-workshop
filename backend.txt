@@ -1,0 +1,89 @@
+Backend
+- The part of an application that works behind the scenes.
+- Handles data, rules, and tasks such as signing in or placing an order.
+- Often reads or saves information in a database.
+- Communicates with the client through an API.
+
+Server
+- A computer or program that receives requests and sends responses.
+- Runs the backend program and may connect to a database.
+- Can serve many clients, such as multiple browsers or phones.
+- Example: A server receives a sign-in request and returns whether it succeeded.
+
+Client
+- The app or device a person uses, such as a browser or mobile app.
+- Also called the frontend; it displays information and accepts user input.
+- Sends requests to the backend and shows the responses.
+- Example: A shopping app lets you view products and tap “Buy”.
+
+How they work together
+- The client sends a request → the backend processes it on the server → the server sends a response → the client displays the result.
+
+Client-server architecture
+- A way of organizing an application into clients and servers.
+- The client handles the user interface; the server handles shared data and application logic.
+- Clients and servers communicate by sending requests and responses, often using HTTP and an API.
+- The server can serve many clients, while clients can connect to different servers.
+- Example: A phone app requests account details from a server, which checks the data and returns a response.
+
+API
+- An API is a set of rules that lets software systems communicate.
+- A client uses an API to ask the backend to do something or provide data.
+- An API endpoint is a specific address for an action or resource, such as `/api/products`.
+- Example: The client requests `/api/products` and the backend returns a list of products.
+
+JSON
+- JSON (JavaScript Object Notation) is a common text format for exchanging data.
+- It organizes data as key-value pairs and lists.
+- Example:
+  {
+    "name": "Mina",
+    "active": true
+  }
+- An API often sends and receives data in JSON format.
+
+HTTP
+- HTTP is a set of rules used to send requests and responses over the web.
+- An HTTP request includes a method, an address, and sometimes data.
+- Common methods: GET reads data, POST sends or creates data, PUT updates data, and DELETE removes data.
+- The server responds with a status code describing the result:
+  - 200 OK: The request succeeded.
+  - 201 Created: A new resource was created successfully.
+  - 204 No Content: The request succeeded, but there is no response content.
+  - 400 Bad Request: The request was invalid or incomplete.
+  - 401 Unauthorized: Authentication is required or failed.
+  - 403 Forbidden: The client is not allowed to access this resource.
+  - 404 Not Found: The requested resource does not exist.
+  - 500 Internal Server Error: The server encountered an unexpected problem.
+- Status code groups: 2xx means success, 3xx means redirection, 4xx means a client/request error, and 5xx means a server error.
+- HTTPS is the secure, encrypted version of HTTP.
+
+Node.js
+- Node.js is a runtime that lets JavaScript run outside a web browser.
+- It is commonly used to build backend programs and web servers.
+- A Node.js server can receive HTTP requests, run application logic, and send responses.
+- It can also connect to databases and provide APIs to clients.
+- Node.js is not a programming language; it runs JavaScript. Express is a separate framework often used with Node.js to build web APIs.
+
+Express.js
+- Express.js is a web framework for Node.js that makes it easier to build servers and APIs.
+- A route connects an HTTP method and URL to code that handles the request, such as `GET /api/products`.
+- Route handlers use `req` (request) to read incoming information and `res` (response) to send data or a status code.
+- Middleware is code that runs during a request-response cycle, often for tasks like parsing JSON or checking authentication.
+- Example:
+  ```js
+  app.get("/api/products", (req, res) => {
+    res.status(200).json([{ name: "Book" }]);
+  });
+  ```
+- Common route methods:
+  - `app.get(path, handler)`: read or retrieve data.
+  - `app.post(path, handler)`: submit data or create a resource.
+  - `app.put(path, handler)`: replace or fully update a resource.
+  - `app.patch(path, handler)`: partially update a resource.
+  - `app.delete(path, handler)`: remove a resource.
+- `app.use(middleware)` is used to add middleware; it is not an HTTP method.
+- To read JSON sent in a request body, add `app.use(express.json())` before the routes.
+- To visit a route, start the server and open its address plus the route path in a browser. For example, if the server listens on port `3000` and defines `app.get("/about", ...)`, visit `http://localhost:3000/about`.
+- This workshop server also has GET routes for `/services` (example backend services), `/faq` (beginner questions and answers), `/team` (example team roles), `/products` (sample product data), and `/health` (server status). Open these paths in your browser, such as `http://localhost:3000/faq`, to see their JSON responses.
+- `localhost` means your own computer. A browser address bar sends a GET request, so use an API tool or client code to test POST, PUT, PATCH, and DELETE routes.
