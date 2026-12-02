@@ -1,8 +1,11 @@
 const express = require('express');
 const app = express();
 const port = process.env.PORT || 3000;
-let notes = [];
-let nextId = 1;
+let notes = [
+  { id: 1, text: 'Learn how to send a GET request in Postman.' },
+  { id: 2, text: 'Create a note with a POST request.' }
+];
+let nextId = 3;
 
 app.use(express.json());
 
@@ -65,51 +68,89 @@ app.get('/courses/:id', (req, res) => {
 });
 
 app.get('/notes', (req, res) => {
-  res.json(notes);
+  res.json({
+    message: 'Here are all saved notes.',
+    total: notes.length,
+    notes
+  });
 });
 
 app.get('/notes/:id', (req, res) => {
   const note = notes.find((item) => item.id === Number(req.params.id));
   if (!note) {
-    return res.status(404).json({ error: 'Note not found.' });
+    return res.status(404).json({
+      error: 'Note not found.',
+      message: `There is no note with id ${req.params.id}.`,
+      hint: 'Use GET /notes to see the available note IDs.'
+    });
   }
-  res.json(note);
+  res.json({
+    message: 'The requested note was found.',
+    note
+  });
 });
 
 app.post('/notes', (req, res) => {
   const { text } = req.body || {};
   if (typeof text !== 'string' || text.trim() === '') {
-    return res.status(400).json({ error: 'A non-empty text field is required.' });
+    return res.status(400).json({
+      error: 'A non-empty text field is required.',
+      message: 'The note was not created because the request body is missing valid text.',
+      example: { text: 'Write a useful note here.' }
+    });
   }
 
   const note = { id: nextId++, text: text.trim() };
   notes.push(note);
-  res.status(201).json(note);
+  res.status(201).json({
+    message: 'Note created successfully.',
+    note,
+    nextStep: `Try GET /notes/${note.id} to retrieve this note.`
+  });
 });
 
 app.put('/notes/:id', (req, res) => {
   const note = notes.find((item) => item.id === Number(req.params.id));
   if (!note) {
-    return res.status(404).json({ error: 'Note not found.' });
+    return res.status(404).json({
+      error: 'Note not found.',
+      message: `There is no note with id ${req.params.id} to update.`,
+      hint: 'Use GET /notes to see the available note IDs.'
+    });
   }
 
   const { text } = req.body || {};
   if (typeof text !== 'string' || text.trim() === '') {
-    return res.status(400).json({ error: 'A non-empty text field is required.' });
+    return res.status(400).json({
+      error: 'A non-empty text field is required.',
+      message: 'The note was not updated because the request body is missing valid text.',
+      example: { text: 'Write the updated note here.' }
+    });
   }
 
   note.text = text.trim();
-  res.json(note);
+  res.json({
+    message: 'Note updated successfully.',
+    note
+  });
 });
 
 app.delete('/notes/:id', (req, res) => {
   const noteIndex = notes.findIndex((item) => item.id === Number(req.params.id));
   if (noteIndex === -1) {
-    return res.status(404).json({ error: 'Note not found.' });
+    return res.status(404).json({
+      error: 'Note not found.',
+      message: `There is no note with id ${req.params.id} to delete.`,
+      hint: 'Use GET /notes to see the available note IDs.'
+    });
   }
 
-  notes.splice(noteIndex, 1);
-  res.status(204).end();
+  const [deletedNote] = notes.splice(noteIndex, 1);
+  res.json({
+    message: 'Note deleted successfully.',
+    deletedNote,
+    remainingNotes: notes.length
+  });
 });
 
 app.listen(port, () => {
